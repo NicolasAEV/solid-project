@@ -1,0 +1,435 @@
+{
+  "info": {
+    "name": "SOLID Project API",
+    "description": "Colección completa de endpoints para la API que implementa los principios SOLID con NestJS",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health & Info",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            },
+            "description": "Health check completo de la aplicación con estado de servicios"
+          }
+        },
+        {
+          "name": "Health Check Simple",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health/simple",
+              "host": ["{{baseUrl}}"],
+              "path": ["health", "simple"]
+            },
+            "description": "Health check simple y rápido"
+          }
+        },
+        {
+          "name": "API Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/info",
+              "host": ["{{baseUrl}}"],
+              "path": ["info"]
+            },
+            "description": "Información completa de la API y documentación SOLID"
+          }
+        },
+        {
+          "name": "System Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["status"]
+            },
+            "description": "Estado del sistema con métricas de memoria y CPU"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Database Seeding",
+      "item": [
+        {
+          "name": "Ejecutar Seed",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/seed",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed"]
+            },
+            "description": "Poblar la base de datos con datos de prueba (⚠️ ELIMINA datos existentes)"
+          }
+        },
+        {
+          "name": "Estado del Seed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/seed/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed", "status"]
+            },
+            "description": "Ver el estado actual de las colecciones"
+          }
+        },
+        {
+          "name": "Información del Seed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/seed/info",
+              "host": ["{{baseUrl}}"],
+              "path": ["seed", "info"]
+            },
+            "description": "Información sobre el sistema de seeding"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Personas (Single Responsibility)",
+      "item": [
+        {
+          "name": "Crear Persona",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pérez\",\n  \"edad\": 30,\n  \"email\": \"juan.perez@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/personas",
+              "host": ["{{baseUrl}}"],
+              "path": ["personas"]
+            },
+            "description": "Crear una nueva persona"
+          }
+        },
+        {
+          "name": "Listar Personas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/personas",
+              "host": ["{{baseUrl}}"],
+              "path": ["personas"]
+            },
+            "description": "Obtener todas las personas"
+          }
+        },
+        {
+          "name": "Obtener Persona por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/personas/{{personaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["personas", "{{personaId}}"]
+            },
+            "description": "Obtener una persona específica por ID"
+          }
+        },
+        {
+          "name": "Actualizar Persona",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"edad\": 31\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/personas/{{personaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["personas", "{{personaId}}"]
+            },
+            "description": "Actualizar una persona existente"
+          }
+        },
+        {
+          "name": "Eliminar Persona",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/personas/{{personaId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["personas", "{{personaId}}"]
+            },
+            "description": "Eliminar una persona"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reportes (Open/Closed)",
+      "item": [
+        {
+          "name": "Generar Reporte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"ventas\",\n  \"nombre\": \"Reporte de Ventas Enero 2025\",\n  \"datos\": {\n    \"periodo\": \"Enero 2025\",\n    \"total\": 75000\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/resportes",
+              "host": ["{{baseUrl}}"],
+              "path": ["resportes"]
+            },
+            "description": "Generar un nuevo reporte (tipos: ventas, inventario, financiero)"
+          }
+        },
+        {
+          "name": "Listar Reportes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/resportes",
+              "host": ["{{baseUrl}}"],
+              "path": ["resportes"]
+            },
+            "description": "Obtener todos los reportes generados"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Empleados (Liskov Substitution)",
+      "item": [
+        {
+          "name": "Crear Empleado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"María García\",\n  \"rol\": \"manager\",\n  \"sueldo\": 75000,\n  \"subordinados\": [\n    {\n      \"nombre\": \"Juan López\",\n      \"rol\": \"developer\"\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/empleados",
+              "host": ["{{baseUrl}}"],
+              "path": ["empleados"]
+            },
+            "description": "Crear un nuevo empleado con posibles subordinados"
+          }
+        },
+        {
+          "name": "Listar Empleados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/empleados",
+              "host": ["{{baseUrl}}"],
+              "path": ["empleados"]
+            },
+            "description": "Obtener todos los empleados"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pagos (Interface Segregation)",
+      "item": [
+        {
+          "name": "Procesar Pago",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"online\",\n  \"monto\": 299.99,\n  \"info\": \"Compra de producto electrónico\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pagos",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos"]
+            },
+            "description": "Procesar un nuevo pago (tipos: online, offline)"
+          }
+        },
+        {
+          "name": "Listar Pagos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pagos",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos"]
+            },
+            "description": "Obtener todos los pagos procesados"
+          }
+        },
+        {
+          "name": "Obtener Pago por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pagos/{{pagoId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos", "{{pagoId}}"]
+            },
+            "description": "Obtener un pago específico por ID"
+          }
+        },
+        {
+          "name": "Estadísticas de Pagos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pagos/estadisticas",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos", "estadisticas"]
+            },
+            "description": "Obtener estadísticas completas de pagos"
+          }
+        },
+        {
+          "name": "Pagos por Tipo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pagos/tipo/online",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos", "tipo", "online"]
+            },
+            "description": "Obtener pagos filtrados por tipo (online/offline)"
+          }
+        },
+        {
+          "name": "Pagos por Estado",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pagos/estado/procesado",
+              "host": ["{{baseUrl}}"],
+              "path": ["pagos", "estado", "procesado"]
+            },
+            "description": "Obtener pagos filtrados por estado (pendiente/procesado/fallido)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notificaciones (Dependency Inversion)",
+      "item": [
+        {
+          "name": "Enviar Notificación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"canal\": \"email\",\n  \"destinatario\": \"usuario@example.com\",\n  \"mensaje\": \"Bienvenido a nuestra plataforma\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notificaciones",
+              "host": ["{{baseUrl}}"],
+              "path": ["notificaciones"]
+            },
+            "description": "Enviar notificación por canal específico (email, sms, push)"
+          }
+        },
+        {
+          "name": "Listar Notificaciones",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notificaciones",
+              "host": ["{{baseUrl}}"],
+              "path": ["notificaciones"]
+            },
+            "description": "Obtener todas las notificaciones enviadas"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "description": "URL base de la API"
+    },
+    {
+      "key": "personaId",
+      "value": "",
+      "description": "ID de persona para operaciones específicas"
+    },
+    {
+      "key": "pagoId",
+      "value": "",
+      "description": "ID de pago para operaciones específicas"
+    }
+  ],
+  "auth": null,
+  "event": []
+}
